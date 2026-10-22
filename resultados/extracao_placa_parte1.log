@@ -1,0 +1,20 @@
+200/13233 fotos (71 s)
+400/13233 fotos (141 s)
+600/13233 fotos (212 s)
+800/13233 fotos (283 s)
+1000/13233 fotos (354 s)
+1200/13233 fotos (425 s)
+1400/13233 fotos (495 s)
+1600/13233 fotos (564 s)
+1800/13233 fotos (635 s)
+2000/13233 fotos (2274 s)
+Traceback (most recent call last):
+  File "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/scripts/extrair_embeddings_placa.py", line 126, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/scripts/extrair_embeddings_placa.py", line 100, in main
+    j = consultar(s, jpeg)
+        ^^^^^^^^^^^^^^^^^^
+  File "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/scripts/extrair_embeddings_placa.py", line 57, in consultar
+    raise RuntimeError(linha.decode(errors="replace").strip())
+RuntimeError: @ERR timeout recebendo o JPEG

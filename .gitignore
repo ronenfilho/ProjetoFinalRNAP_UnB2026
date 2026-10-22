@@ -1,0 +1,6 @@
+# Dados biométricos e bases públicas (regeneráveis): nunca versionar
+dados/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
