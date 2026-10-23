@@ -1,0 +1,207 @@
+treino placa_digiface: 22622 embeddings, 5831 identidades | avaliação placa_mbf: galeria 1665, genuínas 7409, impostoras 4034
+  float32                 2048 B: DIR@1% 0.8919 | rank-1 0.9669 | Δt +0.0000 | FPIR@t_ref 0.0102
+  TQ-mse-1b (cos)           64 B: DIR@1% 0.8544 | rank-1 0.9520 | Δt -0.0702 | FPIR@t_ref 0.0012
+  TQ-mse-2b (cos)          128 B: DIR@1% 0.8799 | rank-1 0.9652 | Δt -0.0196 | FPIR@t_ref 0.0040
+treinando CSR k=8 beta_supcon=0.0 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=102 rec 0.00016 supcon 3.192 mortos 375/2048
+    passo  1000 k= 81 rec 0.00022 supcon 3.013 mortos 828/2048
+    passo  1500 k= 64 rec 0.00027 supcon 2.774 mortos 995/2048
+    passo  2000 k= 51 rec 0.00029 supcon 2.357 mortos 1180/2048
+    passo  2500 k= 40 rec 0.00033 supcon 2.490 mortos 1262/2048
+    passo  3000 k= 32 rec 0.00040 supcon 2.463 mortos 1274/2048
+    passo  3500 k= 25 rec 0.00047 supcon 2.618 mortos 1274/2048
+    passo  4000 k= 20 rec 0.00055 supcon 2.508 mortos 1244/2048
+    passo  4500 k= 16 rec 0.00061 supcon 2.711 mortos 1203/2048
+    passo  5000 k= 13 rec 0.00069 supcon 2.734 mortos 1126/2048
+    passo  5500 k= 10 rec 0.00076 supcon 2.934 mortos 829/2048
+    passo  6000 k=  8 rec 0.00082 supcon 3.172 mortos 301/2048
+    passo  6500 k=  8 rec 0.00075 supcon 3.230 mortos 16/2048
+    passo  7000 k=  8 rec 0.00073 supcon 2.950 mortos 4/2048
+    passo  7500 k=  8 rec 0.00069 supcon 2.664 mortos 3/2048
+    passo  8000 k=  8 rec 0.00070 supcon 3.144 mortos 1/2048
+    passo  8500 k=  8 rec 0.00070 supcon 2.990 mortos 2/2048
+    passo  9000 k=  8 rec 0.00069 supcon 3.217 mortos 0/2048
+    passo  9500 k=  8 rec 0.00066 supcon 2.824 mortos 0/2048
+    passo  9999 k=  8 rec 0.00065 supcon 2.963 mortos 0/2048
+  CSR-k8-b0.0 z             26 B: DIR@1% 0.0250 | rank-1 0.2157 | Δt +0.2443 | FPIR@t_ref 0.5521 | errRel 1.101
+  CSR-k8-b0.0 rec           26 B: DIR@1% 0.0309 | rank-1 0.5115 | Δt +0.0046 | FPIR@t_ref 0.0112 | errRel 1.101
+  (98 s)
+treinando CSR k=16 beta_supcon=0.0 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=108 rec 0.00014 supcon 3.278 mortos 334/2048
+    passo  1000 k= 91 rec 0.00017 supcon 3.143 mortos 793/2048
+    passo  1500 k= 76 rec 0.00021 supcon 2.932 mortos 992/2048
+    passo  2000 k= 64 rec 0.00022 supcon 2.460 mortos 1146/2048
+    passo  2500 k= 54 rec 0.00024 supcon 2.449 mortos 1298/2048
+    passo  3000 k= 45 rec 0.00028 supcon 2.411 mortos 1362/2048
+    passo  3500 k= 38 rec 0.00033 supcon 2.528 mortos 1362/2048
+    passo  4000 k= 32 rec 0.00039 supcon 2.351 mortos 1344/2048
+    passo  4500 k= 27 rec 0.00044 supcon 2.522 mortos 1339/2048
+    passo  5000 k= 23 rec 0.00050 supcon 2.526 mortos 1325/2048
+    passo  5500 k= 19 rec 0.00057 supcon 2.737 mortos 1313/2048
+    passo  6000 k= 16 rec 0.00062 supcon 2.549 mortos 1276/2048
+    passo  6500 k= 16 rec 0.00061 supcon 2.743 mortos 1111/2048
+    passo  7000 k= 16 rec 0.00062 supcon 2.649 mortos 713/2048
+    passo  7500 k= 16 rec 0.00059 supcon 2.491 mortos 188/2048
+    passo  8000 k= 16 rec 0.00057 supcon 2.588 mortos 34/2048
+    passo  8500 k= 16 rec 0.00058 supcon 2.550 mortos 22/2048
+    passo  9000 k= 16 rec 0.00055 supcon 2.847 mortos 17/2048
+    passo  9500 k= 16 rec 0.00052 supcon 2.402 mortos 12/2048
+    passo  9999 k= 16 rec 0.00052 supcon 2.690 mortos 16/2048
+  CSR-k16-b0.0 z            50 B: DIR@1% 0.1473 | rank-1 0.4966 | Δt +0.1716 | FPIR@t_ref 0.6443 | errRel 0.796
+  CSR-k16-b0.0 rec          50 B: DIR@1% 0.2197 | rank-1 0.7635 | Δt +0.0039 | FPIR@t_ref 0.0117 | errRel 0.796
+  (200 s)
+treinando CSR k=32 beta_supcon=0.0 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=114 rec 0.00013 supcon 3.352 mortos 320/2048
+    passo  1000 k=102 rec 0.00013 supcon 3.315 mortos 817/2048
+    passo  1500 k= 91 rec 0.00015 supcon 3.112 mortos 1004/2048
+    passo  2000 k= 81 rec 0.00016 supcon 2.771 mortos 1143/2048
+    passo  2500 k= 72 rec 0.00016 supcon 2.608 mortos 1274/2048
+    passo  3000 k= 64 rec 0.00016 supcon 2.426 mortos 1462/2048
+    passo  3500 k= 57 rec 0.00019 supcon 2.472 mortos 1498/2048
+    passo  4000 k= 51 rec 0.00023 supcon 2.343 mortos 1502/2048
+    passo  4500 k= 45 rec 0.00026 supcon 2.447 mortos 1505/2048
+    passo  5000 k= 40 rec 0.00030 supcon 2.451 mortos 1503/2048
+    passo  5500 k= 36 rec 0.00033 supcon 2.549 mortos 1495/2048
+    passo  6000 k= 32 rec 0.00039 supcon 2.474 mortos 1494/2048
+    passo  6500 k= 32 rec 0.00037 supcon 2.489 mortos 1485/2048
+    passo  7000 k= 32 rec 0.00038 supcon 2.520 mortos 1474/2048
+    passo  7500 k= 32 rec 0.00037 supcon 2.359 mortos 1447/2048
+    passo  8000 k= 32 rec 0.00037 supcon 2.340 mortos 1435/2048
+    passo  8500 k= 32 rec 0.00038 supcon 2.396 mortos 1408/2048
+    passo  9000 k= 32 rec 0.00037 supcon 2.547 mortos 1380/2048
+    passo  9500 k= 32 rec 0.00036 supcon 2.344 mortos 1357/2048
+    passo  9999 k= 32 rec 0.00036 supcon 2.444 mortos 1343/2048
+  CSR-k32-b0.0 z            98 B: DIR@1% 0.4477 | rank-1 0.7762 | Δt +0.1074 | FPIR@t_ref 0.5188 | errRel 0.438
+  CSR-k32-b0.0 rec          98 B: DIR@1% 0.6831 | rank-1 0.9131 | Δt -0.0041 | FPIR@t_ref 0.0084 | errRel 0.438
+  (307 s)
+treinando CSR k=64 beta_supcon=0.0 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=121 rec 0.00011 supcon 3.451 mortos 287/2048
+    passo  1000 k=114 rec 0.00010 supcon 3.471 mortos 817/2048
+    passo  1500 k=108 rec 0.00011 supcon 3.343 mortos 1035/2048
+    passo  2000 k=102 rec 0.00011 supcon 3.112 mortos 1128/2048
+    passo  2500 k= 96 rec 0.00010 supcon 3.182 mortos 1243/2048
+    passo  3000 k= 91 rec 0.00009 supcon 3.133 mortos 1366/2048
+    passo  3500 k= 85 rec 0.00010 supcon 2.991 mortos 1480/2048
+    passo  4000 k= 81 rec 0.00010 supcon 2.571 mortos 1567/2048
+    passo  4500 k= 76 rec 0.00010 supcon 2.568 mortos 1615/2048
+    passo  5000 k= 72 rec 0.00012 supcon 2.543 mortos 1620/2048
+    passo  5500 k= 68 rec 0.00013 supcon 2.525 mortos 1624/2048
+    passo  6000 k= 64 rec 0.00015 supcon 2.413 mortos 1614/2048
+    passo  6500 k= 64 rec 0.00014 supcon 2.382 mortos 1617/2048
+    passo  7000 k= 64 rec 0.00015 supcon 2.433 mortos 1615/2048
+    passo  7500 k= 64 rec 0.00014 supcon 2.283 mortos 1616/2048
+    passo  8000 k= 64 rec 0.00014 supcon 2.292 mortos 1618/2048
+    passo  8500 k= 64 rec 0.00014 supcon 2.380 mortos 1615/2048
+    passo  9000 k= 64 rec 0.00014 supcon 2.515 mortos 1617/2048
+    passo  9500 k= 64 rec 0.00014 supcon 2.260 mortos 1612/2048
+    passo  9999 k= 64 rec 0.00014 supcon 2.456 mortos 1612/2048
+  CSR-k64-b0.0 z           194 B: DIR@1% 0.6735 | rank-1 0.9009 | Δt +0.1118 | FPIR@t_ref 0.7707 | errRel 0.164
+  CSR-k64-b0.0 rec         194 B: DIR@1% 0.8428 | rank-1 0.9537 | Δt -0.0057 | FPIR@t_ref 0.0079 | errRel 0.164
+  (417 s)
+treinando CSR k=8 beta_supcon=0.1 ...
+/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/rnap/turboquant.py:111: RuntimeWarning: invalid value encountered in divide
+  return x / np.linalg.norm(x, axis=1, keepdims=True)
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=102 rec 0.00075 supcon 1.203 mortos 92/2048
+    passo  1000 k= 81 rec 0.00076 supcon 1.107 mortos 225/2048
+    passo  1500 k= 64 rec 0.00077 supcon 1.050 mortos 337/2048
+    passo  2000 k= 51 rec 0.00073 supcon 1.031 mortos 417/2048
+    passo  2500 k= 40 rec 0.00078 supcon 1.022 mortos 470/2048
+    passo  3000 k= 32 rec 0.00080 supcon 1.107 mortos 490/2048
+    passo  3500 k= 25 rec 0.00085 supcon 1.074 mortos 511/2048
+    passo  4000 k= 20 rec 0.00087 supcon 1.090 mortos 532/2048
+    passo  4500 k= 16 rec 0.00091 supcon 1.079 mortos 548/2048
+    passo  5000 k= 13 rec 0.00094 supcon 1.072 mortos 552/2048
+    passo  5500 k= 10 rec 0.00100 supcon 1.131 mortos 559/2048
+    passo  6000 k=  8 rec 0.00104 supcon 1.080 mortos 560/2048
+    passo  6500 k=  8 rec 0.00105 supcon 1.069 mortos 555/2048
+    passo  7000 k=  8 rec 0.00107 supcon 1.074 mortos 548/2048
+    passo  7500 k=  8 rec 0.00104 supcon 1.022 mortos 564/2048
+    passo  8000 k=  8 rec 0.00111 supcon 0.908 mortos 564/2048
+    passo  8500 k=  8 rec 0.00110 supcon 0.997 mortos 575/2048
+    passo  9000 k=  8 rec 0.00119 supcon 1.062 mortos 567/2048
+    passo  9500 k=  8 rec 0.00117 supcon 1.014 mortos 568/2048
+    passo  9999 k=  8 rec 0.00113 supcon 1.061 mortos 573/2048
+  CSR-k8-b0.1 z             26 B: DIR@1% 0.0000 | rank-1 0.1948 | Δt +nan | FPIR@t_ref 0.5823 | errRel 1.273
+  CSR-k8-b0.1 rec           26 B: DIR@1% 0.0159 | rank-1 0.3646 | Δt -0.0200 | FPIR@t_ref 0.0047 | errRel 1.273
+  (516 s)
+treinando CSR k=16 beta_supcon=0.1 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=108 rec 0.00074 supcon 1.194 mortos 84/2048
+    passo  1000 k= 91 rec 0.00075 supcon 1.127 mortos 206/2048
+    passo  1500 k= 76 rec 0.00076 supcon 1.033 mortos 304/2048
+    passo  2000 k= 64 rec 0.00071 supcon 1.033 mortos 369/2048
+    passo  2500 k= 54 rec 0.00076 supcon 1.025 mortos 425/2048
+    passo  3000 k= 45 rec 0.00073 supcon 1.073 mortos 453/2048
+    passo  3500 k= 38 rec 0.00078 supcon 1.052 mortos 477/2048
+    passo  4000 k= 32 rec 0.00081 supcon 1.067 mortos 501/2048
+    passo  4500 k= 27 rec 0.00082 supcon 1.021 mortos 485/2048
+    passo  5000 k= 23 rec 0.00085 supcon 1.035 mortos 508/2048
+    passo  5500 k= 19 rec 0.00089 supcon 1.076 mortos 516/2048
+    passo  6000 k= 16 rec 0.00092 supcon 1.002 mortos 515/2048
+    passo  6500 k= 16 rec 0.00089 supcon 1.047 mortos 507/2048
+    passo  7000 k= 16 rec 0.00093 supcon 1.073 mortos 515/2048
+    passo  7500 k= 16 rec 0.00091 supcon 1.023 mortos 519/2048
+    passo  8000 k= 16 rec 0.00092 supcon 0.904 mortos 515/2048
+    passo  8500 k= 16 rec 0.00094 supcon 1.005 mortos 519/2048
+    passo  9000 k= 16 rec 0.00098 supcon 1.018 mortos 522/2048
+    passo  9500 k= 16 rec 0.00095 supcon 0.979 mortos 526/2048
+    passo  9999 k= 16 rec 0.00095 supcon 1.027 mortos 532/2048
+  CSR-k16-b0.1 z            50 B: DIR@1% 0.0583 | rank-1 0.3585 | Δt +0.1458 | FPIR@t_ref 0.1939 | errRel 1.029
+  CSR-k16-b0.1 rec          50 B: DIR@1% 0.0908 | rank-1 0.5281 | Δt -0.0188 | FPIR@t_ref 0.0032 | errRel 1.029
+  (618 s)
+treinando CSR k=32 beta_supcon=0.1 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=114 rec 0.00075 supcon 1.205 mortos 70/2048
+    passo  1000 k=102 rec 0.00077 supcon 1.124 mortos 189/2048
+    passo  1500 k= 91 rec 0.00075 supcon 1.035 mortos 272/2048
+    passo  2000 k= 81 rec 0.00070 supcon 1.031 mortos 324/2048
+    passo  2500 k= 72 rec 0.00074 supcon 1.031 mortos 359/2048
+    passo  3000 k= 64 rec 0.00072 supcon 1.066 mortos 397/2048
+    passo  3500 k= 57 rec 0.00076 supcon 1.036 mortos 430/2048
+    passo  4000 k= 51 rec 0.00075 supcon 1.044 mortos 452/2048
+    passo  4500 k= 45 rec 0.00077 supcon 1.008 mortos 461/2048
+    passo  5000 k= 40 rec 0.00076 supcon 1.009 mortos 469/2048
+    passo  5500 k= 36 rec 0.00078 supcon 1.043 mortos 485/2048
+    passo  6000 k= 32 rec 0.00084 supcon 0.985 mortos 496/2048
+    passo  6500 k= 32 rec 0.00079 supcon 1.029 mortos 482/2048
+    passo  7000 k= 32 rec 0.00081 supcon 1.060 mortos 494/2048
+    passo  7500 k= 32 rec 0.00082 supcon 1.017 mortos 503/2048
+    passo  8000 k= 32 rec 0.00084 supcon 0.908 mortos 489/2048
+    passo  8500 k= 32 rec 0.00085 supcon 0.999 mortos 507/2048
+    passo  9000 k= 32 rec 0.00087 supcon 1.024 mortos 505/2048
+    passo  9500 k= 32 rec 0.00085 supcon 0.973 mortos 504/2048
+    passo  9999 k= 32 rec 0.00087 supcon 1.024 mortos 512/2048
+  CSR-k32-b0.1 z            98 B: DIR@1% 0.1421 | rank-1 0.5387 | Δt +0.0558 | FPIR@t_ref 0.0461 | errRel 0.885
+  CSR-k32-b0.1 rec          98 B: DIR@1% 0.2160 | rank-1 0.6815 | Δt -0.0264 | FPIR@t_ref 0.0032 | errRel 0.885
+  (721 s)
+treinando CSR k=64 beta_supcon=0.1 ...
+    passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
+    passo   500 k=121 rec 0.00076 supcon 1.201 mortos 64/2048
+    passo  1000 k=114 rec 0.00076 supcon 1.142 mortos 171/2048
+    passo  1500 k=108 rec 0.00077 supcon 1.041 mortos 222/2048
+    passo  2000 k=102 rec 0.00069 supcon 1.032 mortos 270/2048
+    passo  2500 k= 96 rec 0.00074 supcon 1.023 mortos 297/2048
+    passo  3000 k= 91 rec 0.00071 supcon 1.072 mortos 320/2048
+    passo  3500 k= 85 rec 0.00073 supcon 1.032 mortos 366/2048
+    passo  4000 k= 81 rec 0.00072 supcon 1.041 mortos 372/2048
+    passo  4500 k= 76 rec 0.00075 supcon 1.008 mortos 388/2048
+    passo  5000 k= 72 rec 0.00072 supcon 1.004 mortos 418/2048
+    passo  5500 k= 68 rec 0.00075 supcon 1.045 mortos 431/2048
+    passo  6000 k= 64 rec 0.00076 supcon 0.967 mortos 427/2048
+    passo  6500 k= 64 rec 0.00075 supcon 1.022 mortos 430/2048
+    passo  7000 k= 64 rec 0.00075 supcon 1.057 mortos 437/2048
+    passo  7500 k= 64 rec 0.00075 supcon 1.012 mortos 443/2048
+    passo  8000 k= 64 rec 0.00079 supcon 0.902 mortos 440/2048
+    passo  8500 k= 64 rec 0.00078 supcon 0.997 mortos 452/2048
+    passo  9000 k= 64 rec 0.00082 supcon 1.013 mortos 449/2048
+    passo  9500 k= 64 rec 0.00080 supcon 0.979 mortos 460/2048
+    passo  9999 k= 64 rec 0.00083 supcon 1.022 mortos 452/2048
+  CSR-k64-b0.1 z           194 B: DIR@1% 0.2982 | rank-1 0.6827 | Δt +0.0307 | FPIR@t_ref 0.0245 | errRel 0.777
+  CSR-k64-b0.1 rec         194 B: DIR@1% 0.3677 | rank-1 0.7735 | Δt -0.0282 | FPIR@t_ref 0.0042 | errRel 0.777
+  (829 s)
+-> /Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/resultados/e3b_placa_digiface.csv / .md

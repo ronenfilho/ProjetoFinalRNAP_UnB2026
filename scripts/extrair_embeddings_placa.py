@@ -14,7 +14,13 @@ Retomável: o progresso vai para dados/embeddings/placa_mbf_parcial.jsonl (uma l
 gera dados/embeddings/placa_mbf.npz no mesmo formato do extrator do InsightFace (emb, nome, foto).
 Dados biométricos: dados/ fica fora do git.
 
+Outras bases (ex.: DigiFace-1M, rostos sintéticos recortados em 112x112): --pasta aponta a raiz com uma subpasta
+por identidade, --saida dá o nome do .npz, --amostra sorteia N imagens (semente fixa) e --margem coloca o recorte
+no centro de uma tela maior com borda replicada, para o detector da placa ver o rosto com contexto, como no LFW.
+
 Uso: .venv/bin/python scripts/extrair_embeddings_placa.py [--porta /dev/cu.usbmodem2101] [--limite N]
+     .venv/bin/python scripts/extrair_embeddings_placa.py --pasta dados/digiface --saida placa_digiface \
+         --amostra 30000 --margem 224
 """
 
 import argparse
@@ -33,12 +39,18 @@ from PIL import Image, ImageOps
 
 RAIZ = Path(__file__).resolve().parent.parent
 LFW = RAIZ / "dados" / "lfw"
-PARCIAL = RAIZ / "dados" / "embeddings" / "placa_mbf_parcial.jsonl"
-SAIDA = RAIZ / "dados" / "embeddings" / "placa_mbf.npz"
 
 
-def preparar_jpeg(caminho):
+def preparar_jpeg(caminho, margem=0, escala=1.0):
     img = ImageOps.exif_transpose(Image.open(caminho)).convert("RGB")
+    if escala != 1.0:
+        img = img.resize((round(img.width * escala), round(img.height * escala)), Image.BICUBIC)
+    if margem and max(img.size) < margem:
+        # borda replicada (cv2.BORDER_REPLICATE equivalente): estende as bordas do recorte até margem x margem
+        a = np.asarray(img)
+        dy, dx = margem - a.shape[0], margem - a.shape[1]
+        a = np.pad(a, ((dy // 2, dy - dy // 2), (dx // 2, dx - dx // 2), (0, 0)), mode="edge")
+        img = Image.fromarray(a)
     k = min(1.0, 640 / max(img.size))
     if k < 1.0:
         img = img.resize((round(img.width * k), round(img.height * k)), Image.BILINEAR)
@@ -76,25 +88,40 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--porta", default="/dev/cu.usbmodem2101")
     ap.add_argument("--limite", type=int, default=0, help="processa só as N primeiras fotos (teste)")
+    ap.add_argument("--pasta", default=str(LFW), help="raiz com uma subpasta por identidade")
+    ap.add_argument("--saida", default="placa_mbf", help="nome do .npz em dados/embeddings/")
+    ap.add_argument("--amostra", type=int, default=0, help="sorteia N imagens (semente 0)")
+    ap.add_argument("--identidades", type=int, default=0, help="sorteia N identidades inteiras (semente 0)")
+    ap.add_argument("--margem", type=int, default=0, help="lado da tela com borda replicada (0 = sem margem)")
+    ap.add_argument("--escala", type=float, default=1.0, help="amplia o recorte antes da margem")
     args = ap.parse_args()
 
-    fotos = sorted(LFW.glob("*/*.jpg"))
+    raiz = Path(args.pasta).resolve()
+    parcial = RAIZ / "dados" / "embeddings" / f"{args.saida}_parcial.jsonl"
+    saida = RAIZ / "dados" / "embeddings" / f"{args.saida}.npz"
+    fotos = sorted(p for p in raiz.glob("*/*") if p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+    if args.identidades:
+        pastas = sorted({p.parent for p in fotos})
+        escolhidas = set(np.random.default_rng(0).choice(pastas, size=min(args.identidades, len(pastas)), replace=False))
+        fotos = [p for p in fotos if p.parent in escolhidas]
+    if args.amostra:
+        fotos = sorted(np.random.default_rng(0).choice(fotos, size=min(args.amostra, len(fotos)), replace=False))
     if args.limite:
         fotos = fotos[:args.limite]
     feitas = set()
-    if PARCIAL.exists():
-        feitas = {json.loads(l)["foto"] for l in PARCIAL.read_text().splitlines() if l.strip()}
-    PARCIAL.parent.mkdir(parents=True, exist_ok=True)
+    if parcial.exists():
+        feitas = {json.loads(l)["foto"] for l in parcial.read_text().splitlines() if l.strip()}
+    parcial.parent.mkdir(parents=True, exist_ok=True)
 
     s = serial.Serial(args.porta, 921600, timeout=1)
     time.sleep(0.5)
     t0, n, meta = time.time(), 0, None
-    with PARCIAL.open("a") as out:
+    with parcial.open("a") as out:
         for f in fotos:
-            rel = str(f.relative_to(LFW))
+            rel = str(f.relative_to(raiz))
             if rel in feitas:
                 continue
-            jpeg, (w, h) = preparar_jpeg(f)
+            jpeg, (w, h) = preparar_jpeg(f, args.margem, args.escala)
             for tentativa in range(3):
                 try:
                     j = consultar(s, jpeg)
@@ -115,12 +142,12 @@ def main():
             if n % 200 == 0:
                 print(f"{len(feitas) + n}/{len(fotos)} fotos ({time.time() - t0:.0f} s)", flush=True)
 
-    regs = [json.loads(l) for l in PARCIAL.read_text().splitlines() if l.strip()]
+    regs = [json.loads(l) for l in parcial.read_text().splitlines() if l.strip()]
     ok = [r for r in regs if r["emb"]]
     emb = np.stack([np.frombuffer(base64.b64decode(r["emb"]), dtype="<f4") for r in ok])
-    np.savez_compressed(SAIDA, emb=emb, nome=np.array([r["nome"] for r in ok]),
+    np.savez_compressed(saida, emb=emb, nome=np.array([r["nome"] for r in ok]),
                         foto=np.array([r["foto"] for r in ok]))
-    print(f"ok: {len(ok)} embeddings, {len(regs) - len(ok)} fotos sem rosto, saída da rede {meta} -> {SAIDA}")
+    print(f"ok: {len(ok)} embeddings, {len(regs) - len(ok)} fotos sem rosto, saída da rede {meta} -> {saida}")
 
 
 if __name__ == "__main__":
