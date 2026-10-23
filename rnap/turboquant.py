@@ -70,6 +70,12 @@ class TurboQuant:
         idx = np.searchsorted(fronteiras, y)
         return self.centroides[idx] @ self.pi
 
+    def codigos(self, x):
+        """Índices dos centróides por coordenada girada (o que a galeria guarda), uint8 [n, d]."""
+        y = x.astype(np.float64) @ self.pi.T
+        fronteiras = (self.centroides[:-1] + self.centroides[1:]) / 2
+        return np.searchsorted(fronteiras, y).astype(np.uint8)
+
     def reconstruir(self, x):
         """Quantiza e reconstrói (o que a galeria efetivamente guarda, já decodificado para pontuar)."""
         x = x.astype(np.float64)
