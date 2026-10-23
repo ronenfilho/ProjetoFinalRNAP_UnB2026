@@ -41,11 +41,15 @@ def montar_split(nomes, fotos):
     return Split(gal, gen, imp, nomes[gal], nomes[gen])
 
 
-def top1(consultas, galeria):
-    """Similaridade (produto interno) e índice do mais próximo na galeria."""
-    s = consultas @ galeria.T
-    j = s.argmax(axis=1)
-    return s[np.arange(len(s)), j], j
+def top1(consultas, galeria, lote=2048):
+    """Similaridade (produto interno) e índice do mais próximo na galeria (em lotes, para galerias grandes)."""
+    sims, idx = [], []
+    for i in range(0, len(consultas), lote):
+        s = consultas[i:i + lote] @ galeria.T
+        j = s.argmax(axis=1)
+        sims.append(s[np.arange(len(s)), j])
+        idx.append(j)
+    return np.concatenate(sims), np.concatenate(idx)
 
 
 @dataclass
