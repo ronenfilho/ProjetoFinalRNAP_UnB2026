@@ -60,6 +60,8 @@ def main():
     ap.add_argument("--device", default="cpu")
     ap.add_argument("--extra", default="", help="base extra de treino (sem pessoas do LFW)")
     ap.add_argument("--beta", type=float, default=0.0, help="peso da contrastiva supervisionada")
+    ap.add_argument("--tag", default="", help="sufixo dos arquivos de saída (não sobrescreve outras rodadas)")
+    ap.add_argument("--sem-referencias", action="store_true", help="pula float32/int8/TQ/PCA (só a CSR)")
     args = ap.parse_args()
     ks = [int(k) for k in args.ks.split(",")]
 
@@ -95,13 +97,14 @@ def main():
                   f"Δt {r.t_fpir1 - t_ref:+.4f} | FPIR@t_ref {r.fpir_t:.4f}", flush=True)
 
         registrar("float32", 4 * dim, G, Qg, Qi)
-        registrar("int8", dim + 2, T.int8_por_vetor(G), Qg, Qi)
-        for b in (1, 2, 3, 4):
-            tq = T.TurboQuant(dim, b, "mse", seed=f)
-            registrar(f"TQ-mse-{b}b", tq.bytes_por_vetor(), tq.reconstruir(G), Qg, Qi)
-        for dp in (16, 32, 64, 128):
-            proj = pca_int8(emb[tr], dp)
-            registrar(f"PCA-{dp}", dp + 2, proj(G), proj(Qg), proj(Qi))
+        if not args.sem_referencias:
+            registrar("int8", dim + 2, T.int8_por_vetor(G), Qg, Qi)
+            for b in (1, 2, 3, 4):
+                tq = T.TurboQuant(dim, b, "mse", seed=f)
+                registrar(f"TQ-mse-{b}b", tq.bytes_por_vetor(), tq.reconstruir(G), Qg, Qi)
+            for dp in (16, 32, 64, 128):
+                proj = pca_int8(emb[tr], dp)
+                registrar(f"PCA-{dp}", dp + 2, proj(G), proj(Qg), proj(Qi))
         for k in ks:
             print(f"  treinando CSR k={k} ...", flush=True)
             Xt, yt = emb[tr], nomes[tr]
@@ -119,7 +122,7 @@ def main():
             registrar(f"CSR-k{k} rec", nb, xG, Qg, Qi)
         print(f"  ({time.time() - t0:.0f} s)", flush=True)
 
-    out = RAIZ / "resultados" / f"e3_{args.emb}"
+    out = RAIZ / "resultados" / f"e3_{args.emb}{'_' + args.tag if args.tag else ''}"
     with open(f"{out}.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(linhas[0]))
         w.writeheader()

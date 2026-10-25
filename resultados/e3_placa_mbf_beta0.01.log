@@ -1,0 +1,94 @@
+base extra placa_digiface: 22622 embeddings, 5831 identidades
+grupo 0: treino 9974 fotos | avaliação: galeria 334, genuínas 1994, impostoras 806 | float32 DIR@1% 0.9498 (t 0.3984)
+  float32         2048 B: DIR@1% 0.9498 | rank-1 0.9870 | Δt +0.0000 | FPIR@t_ref 0.0112
+  treinando CSR k=64 ...
+    passo     0 k=128 rec 0.00193 supcon 2.703 mortos 0/2048
+    passo   500 k=114 rec 0.00066 supcon 1.279 mortos 12/2048
+    passo  1000 k=102 rec 0.00061 supcon 1.065 mortos 24/2048
+    passo  1500 k= 91 rec 0.00059 supcon 0.984 mortos 37/2048
+    passo  2000 k= 81 rec 0.00059 supcon 1.062 mortos 44/2048
+    passo  2500 k= 72 rec 0.00059 supcon 0.991 mortos 56/2048
+    passo  3000 k= 64 rec 0.00061 supcon 0.967 mortos 65/2048
+    passo  3500 k= 64 rec 0.00059 supcon 0.946 mortos 72/2048
+    passo  4000 k= 64 rec 0.00059 supcon 0.931 mortos 82/2048
+    passo  4500 k= 64 rec 0.00061 supcon 1.019 mortos 77/2048
+    passo  4999 k= 64 rec 0.00061 supcon 0.942 mortos 79/2048
+  CSR-k64 z        194 B: DIR@1% 0.4885 | rank-1 0.8420 | Δt +0.1853 | FPIR@t_ref 0.4467
+  CSR-k64 rec      194 B: DIR@1% 0.8034 | rank-1 0.9504 | Δt -0.0002 | FPIR@t_ref 0.0099
+  (58 s)
+grupo 1: treino 10635 fotos | avaliação: galeria 331, genuínas 1333, impostoras 809 | float32 DIR@1% 0.9347 (t 0.4044)
+  float32         2048 B: DIR@1% 0.9347 | rank-1 0.9812 | Δt +0.0000 | FPIR@t_ref 0.0111
+  treinando CSR k=64 ...
+    passo     0 k=128 rec 0.00196 supcon 2.489 mortos 0/2048
+    passo   500 k=114 rec 0.00066 supcon 1.135 mortos 13/2048
+    passo  1000 k=102 rec 0.00062 supcon 1.052 mortos 27/2048
+    passo  1500 k= 91 rec 0.00060 supcon 1.023 mortos 44/2048
+    passo  2000 k= 81 rec 0.00060 supcon 1.084 mortos 66/2048
+    passo  2500 k= 72 rec 0.00058 supcon 0.910 mortos 85/2048
+    passo  3000 k= 64 rec 0.00062 supcon 0.955 mortos 97/2048
+    passo  3500 k= 64 rec 0.00059 supcon 0.958 mortos 87/2048
+    passo  4000 k= 64 rec 0.00061 supcon 0.986 mortos 97/2048
+    passo  4500 k= 64 rec 0.00058 supcon 0.974 mortos 95/2048
+    passo  4999 k= 64 rec 0.00061 supcon 1.040 mortos 99/2048
+  CSR-k64 z        194 B: DIR@1% 0.3811 | rank-1 0.8252 | Δt +0.1604 | FPIR@t_ref 0.3807
+  CSR-k64 rec      194 B: DIR@1% 0.7562 | rank-1 0.9332 | Δt +0.0063 | FPIR@t_ref 0.0173
+  (125 s)
+grupo 2: treino 10637 fotos | avaliação: galeria 311, genuínas 1331, impostoras 829 | float32 DIR@1% 0.9399 (t 0.3917)
+  float32         2048 B: DIR@1% 0.9399 | rank-1 0.9827 | Δt +0.0000 | FPIR@t_ref 0.0109
+  treinando CSR k=64 ...
+    passo     0 k=128 rec 0.00191 supcon 2.700 mortos 0/2048
+    passo   500 k=114 rec 0.00064 supcon 1.196 mortos 14/2048
+    passo  1000 k=102 rec 0.00062 supcon 1.119 mortos 23/2048
+    passo  1500 k= 91 rec 0.00060 supcon 0.952 mortos 49/2048
+    passo  2000 k= 81 rec 0.00063 supcon 0.984 mortos 64/2048
+    passo  2500 k= 72 rec 0.00061 supcon 0.995 mortos 69/2048
+    passo  3000 k= 64 rec 0.00060 supcon 0.918 mortos 79/2048
+    passo  3500 k= 64 rec 0.00059 supcon 1.028 mortos 70/2048
+    passo  4000 k= 64 rec 0.00059 supcon 0.955 mortos 83/2048
+    passo  4500 k= 64 rec 0.00059 supcon 0.945 mortos 84/2048
+    passo  4999 k= 64 rec 0.00061 supcon 1.013 mortos 87/2048
+  CSR-k64 z        194 B: DIR@1% 0.3681 | rank-1 0.8167 | Δt +0.1681 | FPIR@t_ref 0.4113
+  CSR-k64 rec      194 B: DIR@1% 0.7506 | rank-1 0.9369 | Δt +0.0142 | FPIR@t_ref 0.0229
+  (185 s)
+grupo 3: treino 10547 fotos | avaliação: galeria 351, genuínas 1421, impostoras 789 | float32 DIR@1% 0.9353 (t 0.3975)
+  float32         2048 B: DIR@1% 0.9353 | rank-1 0.9747 | Δt +0.0000 | FPIR@t_ref 0.0101
+  treinando CSR k=64 ...
+    passo     0 k=128 rec 0.00191 supcon 2.708 mortos 0/2048
+    passo   500 k=114 rec 0.00065 supcon 1.249 mortos 7/2048
+    passo  1000 k=102 rec 0.00062 supcon 1.082 mortos 28/2048
+    passo  1500 k= 91 rec 0.00059 supcon 0.964 mortos 41/2048
+    passo  2000 k= 81 rec 0.00061 supcon 1.020 mortos 53/2048
+    passo  2500 k= 72 rec 0.00060 supcon 0.980 mortos 61/2048
+    passo  3000 k= 64 rec 0.00062 supcon 1.007 mortos 67/2048
+    passo  3500 k= 64 rec 0.00062 supcon 0.934 mortos 66/2048
+    passo  4000 k= 64 rec 0.00061 supcon 0.984 mortos 66/2048
+    passo  4500 k= 64 rec 0.00059 supcon 1.007 mortos 67/2048
+    passo  4999 k= 64 rec 0.00059 supcon 0.941 mortos 71/2048
+  CSR-k64 z        194 B: DIR@1% 0.3793 | rank-1 0.8262 | Δt +0.1704 | FPIR@t_ref 0.4119
+  CSR-k64 rec      194 B: DIR@1% 0.7840 | rank-1 0.9324 | Δt +0.0049 | FPIR@t_ref 0.0152
+  (248 s)
+grupo 4: treino 10639 fotos | avaliação: galeria 338, genuínas 1330, impostoras 801 | float32 DIR@1% 0.9241 (t 0.4040)
+  float32         2048 B: DIR@1% 0.9241 | rank-1 0.9835 | Δt +0.0000 | FPIR@t_ref 0.0112
+  treinando CSR k=64 ...
+    passo     0 k=128 rec 0.00197 supcon 2.697 mortos 0/2048
+    passo   500 k=114 rec 0.00063 supcon 1.199 mortos 14/2048
+    passo  1000 k=102 rec 0.00062 supcon 1.083 mortos 36/2048
+    passo  1500 k= 91 rec 0.00061 supcon 1.026 mortos 62/2048
+    passo  2000 k= 81 rec 0.00059 supcon 0.981 mortos 77/2048
+    passo  2500 k= 72 rec 0.00060 supcon 1.001 mortos 89/2048
+    passo  3000 k= 64 rec 0.00063 supcon 1.015 mortos 98/2048
+    passo  3500 k= 64 rec 0.00061 supcon 0.988 mortos 104/2048
+    passo  4000 k= 64 rec 0.00061 supcon 0.956 mortos 111/2048
+    passo  4500 k= 64 rec 0.00058 supcon 1.046 mortos 106/2048
+    passo  4999 k= 64 rec 0.00061 supcon 0.988 mortos 110/2048
+  CSR-k64 z        194 B: DIR@1% 0.3586 | rank-1 0.8008 | Δt +0.1538 | FPIR@t_ref 0.3645
+  CSR-k64 rec      194 B: DIR@1% 0.6895 | rank-1 0.9331 | Δt +0.0201 | FPIR@t_ref 0.0237
+  (307 s)
+# E3 — placa_mbf: CSRv2 x TurboQuant x PCA (5 grupos por identidade, média ± desvio)
+
+| Esquema | Bytes | DIR@FPIR1% | Rank-1 | Δt@FPIR1% | FPIR@t_ref |
+|---|---|---|---|---|---|
+| float32 | 2048 | 0.9368 ± 0.0084 | 0.9818 | +0.0000 | 0.0109 |
+| CSR-k64 z | 194 | 0.3951 ± 0.0474 | 0.8222 | +0.1676 | 0.4030 |
+| CSR-k64 rec | 194 | 0.7567 ± 0.0387 | 0.9372 | +0.0091 | 0.0178 |
+

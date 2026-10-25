@@ -1,0 +1,8 @@
+PCA energia acumulada: 32->0.42 64->0.66 128->0.92 256->1.00
+TQ-1b errRel teste: 0.364
+h=2048 passos=3000 k=8: errRel treino 0.412 | teste 0.770
+h=2048 passos=3000 k=32: errRel treino 0.246 | teste 0.499
+h=2048 passos=10000 k=8: errRel treino 0.407 | teste 0.793
+h=2048 passos=10000 k=32: errRel treino 0.262 | teste 0.591
+h=512 passos=10000 k=8: errRel treino 0.536 | teste 0.736
+h=512 passos=10000 k=32: errRel treino 0.292 | teste 0.398
