@@ -4,6 +4,8 @@
 [código próprio]
 
   fig_e3_dir_bytes:  DIR@FPIR1% (média ± desvio dos 5 grupos) x bytes por cadastro, escala log (TQ-mse, PCA int8, CSR rec).
+  fig_e3_delta_t:    deslocamento do limiar Δt = t(FPIR 1%) − t_ref do float32 (média ± desvio dos 5 grupos) x bytes,
+                     com CSR rec e CSR z separados: quanto o limiar de operação precisa mudar ao trocar o formato.
   fig_e4_fpir_n:     falso aceite no limiar fixo x tamanho da galeria N (escala log), meta de 1%.
   fig_e4_filtro:     bytes lidos por cadastro de cada pré-filtro na galeria de 24.287, com recall dos pares e fração
                      descartada; linha da busca exaustiva int8.
@@ -106,6 +108,49 @@ def fig_e3():
     ax.yaxis.set_major_formatter(VIRGULA)
     ax.legend(fontsize=6.5, frameon=False, loc="lower right")
     salva(fig, "fig_e3_dir_bytes")
+
+
+def fig_e3_delta_t():
+    agg = {}
+    for l in le_csv("e3_placa_mbf.csv"):
+        a = agg.setdefault(l["esquema"], {"bytes": float(l["bytes"]), "v": []})
+        a["v"].append(float(l["t_fpir1"]) - float(l["t_ref"]))
+    for a in agg.values():
+        a["m"], a["s"] = st.mean(a["v"]), st.stdev(a["v"])
+    fam = [  # (rótulo, esquemas, cor, marcador, traço, marcador vazado)
+        ("TurboQuant-mse (1–4 bits)", [f"TQ-mse-{b}b" for b in (1, 2, 3, 4)], AZUL, "o", "-", False),
+        ("PCA + int8 (16–128 dim.)", [f"PCA-{k}" for k in (16, 32, 64, 128)], LARANJA, "s", "-", False),
+        ("CSR rec (k = 16, 32, 64)", [f"CSR-k{k} rec" for k in (16, 32, 64)], AGUA, "^", "-", False),
+        ("CSR z (k = 16, 32, 64)", [f"CSR-k{k} z" for k in (16, 32, 64)], AGUA, "^", TRACO, True),
+    ]
+    fig, ax = plt.subplots(figsize=(3.5, 2.7))
+    estilo(ax)
+    ax.axhspan(-0.01, 0.01, color=GRADE, alpha=0.7, linewidth=0)
+    ax.axhline(0, color=TEXTO2, linewidth=1, linestyle=TRACO)
+    ax.text(2400, 0.013, "limiar do float32", ha="right", va="bottom", fontsize=6.5, color=TEXTO2)
+    for rot, esqs, cor, mk, ls, vazado in fam:
+        pts = sorted((agg[e] for e in esqs), key=lambda a: a["bytes"])
+        ax.errorbar([p["bytes"] for p in pts], [p["m"] for p in pts], yerr=[p["s"] for p in pts], color=cor,
+                    marker=mk, markersize=5, linewidth=1.6, linestyle=ls, capsize=2, elinewidth=0.8, label=rot,
+                    markerfacecolor="white" if vazado else cor, markeredgecolor=cor if vazado else "white",
+                    markeredgewidth=1.0 if vazado else 0.8)
+    sinal = lambda v, c: f"{v:+.{c}f}".replace(".", ",").replace("-", "\u2212")  # noqa: E731
+    for esq, dx, ha in (("TQ-mse-1b", -7, "right"), ("PCA-16", 7, "left")):
+        a = agg[esq]
+        ax.annotate(sinal(a["m"], 3), (a["bytes"], a["m"]), xytext=(dx, -2), textcoords="offset points",
+                    ha=ha, va="center", fontsize=6.5, color=TEXTO)
+    ax.set_xscale("log")
+    ax.xaxis.set_minor_locator(NullLocator())
+    ticks = [18, 34, 64, 128, 256, 2048]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(t) for t in ticks], fontsize=7)
+    ax.set_xlim(14, 2600)
+    ax.set_ylim(-0.1, 0.5)
+    ax.set_xlabel("Bytes por cadastro (escala log)", color=TEXTO)
+    ax.set_ylabel("Δt do limiar @ FPIR 1%", color=TEXTO)
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: sinal(v, 1) if abs(v) > 1e-9 else "0"))
+    ax.legend(fontsize=6.3, frameon=False, loc="upper right")
+    salva(fig, "fig_e3_delta_t")
 
 
 # ---------------------------------------------------------------- E4
@@ -276,6 +321,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.family": "serif", "font.size": 9})
     fig_e3()
+    fig_e3_delta_t()
     fig_e4_fpir()
     fig_e4_filtro()
     fig_e5()
