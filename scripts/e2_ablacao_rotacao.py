@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ablação da rotação do TurboQuant-mse no E2 (comitê, rodada 3), nos embeddings da placa (galeria LFW de 1.665).
+"""Ablação da rotação do TurboQuant-mse no E2 (revisão interna), nos embeddings da placa (galeria LFW de 1.665).
 
 Compara, com 1 a 4 bits e pontuação por cosseno:
   - rotação densa (a do artigo; matriz d x d, 1 MiB em float32 no firmware);

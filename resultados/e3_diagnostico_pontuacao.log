@@ -3,7 +3,7 @@ beta=0.0 k=8 errRel=0.780 | z-cos: DIR@1% 0.1239 rank1 0.3867 | assim(rec): DIR@
 beta=0.0 k=32 errRel=0.510 | z-cos: DIR@1% 0.5181 rank1 0.7553 | assim(rec): DIR@1% 0.7272 rank1 0.9368
 beta=0.1 k=8 errRel=0.816 | z-cos: DIR@1% 0.2979 rank1 0.5120 | assim(rec): DIR@1% 0.3360 rank1 0.6575
 beta=0.1 k=32 errRel=0.654 | z-cos: DIR@1% 0.3531 rank1 0.7723 | assim(rec): DIR@1% 0.5241 rank1 0.8706
-/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/rnap/turboquant.py:117: RuntimeWarning: invalid value encountered in divide
+<repo>/rnap/turboquant.py:117: RuntimeWarning: invalid value encountered in divide
   return x / np.linalg.norm(x, axis=1, keepdims=True)
 beta=1.0 k=8 errRel=1.099 | z-cos: DIR@1% 0.0000 rank1 0.0005 | assim(rec): DIR@1% 0.0737 rank1 0.3365
 beta=1.0 k=32 errRel=0.844 | z-cos: DIR@1% 0.2949 rank1 0.6484 | assim(rec): DIR@1% 0.3831 rank1 0.5802

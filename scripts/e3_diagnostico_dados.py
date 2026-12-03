@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """E3, primeira rodada (só LFW, grupo 0 de 5): erro de reconstrução no treino x teste (falta de dados) e espectro do PCA. [código próprio]"""
-import sys, numpy as np, torch
-sys.path.insert(0, "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026")
+import sys
+from pathlib import Path
+import numpy as np, torch
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ))
 from rnap import csr as C, turboquant as T
-d=np.load("/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/dados/embeddings/placa_mbf.npz")
+d=np.load(RAIZ / "dados" / "embeddings" / "placa_mbf.npz")
 emb,nomes=T.normalizar(d["emb"].astype(np.float64)),d["nome"]
 ids=np.unique(nomes); rng=np.random.default_rng(0)
 g=dict(zip(rng.permutation(ids),np.arange(len(ids))%5)); grupo=np.array([g[n] for n in nomes])

@@ -9,12 +9,12 @@
 1800/13233 fotos (635 s)
 2000/13233 fotos (2274 s)
 Traceback (most recent call last):
-  File "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/scripts/extrair_embeddings_placa.py", line 126, in <module>
+  File "<repo>/scripts/extrair_embeddings_placa.py", line 126, in <module>
     sys.exit(main())
              ^^^^^^
-  File "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/scripts/extrair_embeddings_placa.py", line 100, in main
+  File "<repo>/scripts/extrair_embeddings_placa.py", line 100, in main
     j = consultar(s, jpeg)
         ^^^^^^^^^^^^^^^^^^
-  File "/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/scripts/extrair_embeddings_placa.py", line 57, in consultar
+  File "<repo>/scripts/extrair_embeddings_placa.py", line 57, in consultar
     raise RuntimeError(linha.decode(errors="replace").strip())
 RuntimeError: @ERR timeout recebendo o JPEG

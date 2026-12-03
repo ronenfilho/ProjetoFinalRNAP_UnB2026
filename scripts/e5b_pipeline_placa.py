@@ -3,7 +3,7 @@
 
 [código próprio]
 
-Corrige dois pontos levantados pelo comitê de avaliação (comite/ata-sintese.md, itens A, C e J):
+Atende a dois pontos levantados na revisão interna:
   1. Pipeline ponta a ponta medido NA PLACA, com dados reais: galeria de 5.000 cadastros (LFW 1.665 + 3.335
      distratores DigiFace extraídos na mesma placa), rotação da consulta (compartilhada entre TurboQuant e KS2),
      montagem da tabela KS2 da consulta, filtro KS2 (estimativa >= tau) e etapa exata TurboQuant 4 bits nos

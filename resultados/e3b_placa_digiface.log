@@ -103,7 +103,7 @@ treinando CSR k=64 beta_supcon=0.0 ...
   CSR-k64-b0.0 rec         194 B: DIR@1% 0.8428 | rank-1 0.9537 | Δt -0.0057 | FPIR@t_ref 0.0079 | errRel 0.164
   (417 s)
 treinando CSR k=8 beta_supcon=0.1 ...
-/Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/rnap/turboquant.py:111: RuntimeWarning: invalid value encountered in divide
+<repo>/rnap/turboquant.py:111: RuntimeWarning: invalid value encountered in divide
   return x / np.linalg.norm(x, axis=1, keepdims=True)
     passo     0 k=128 rec 0.00192 supcon 2.926 mortos 0/2048
     passo   500 k=102 rec 0.00075 supcon 1.203 mortos 92/2048
@@ -204,4 +204,4 @@ treinando CSR k=64 beta_supcon=0.1 ...
   CSR-k64-b0.1 z           194 B: DIR@1% 0.2982 | rank-1 0.6827 | Δt +0.0307 | FPIR@t_ref 0.0245 | errRel 0.777
   CSR-k64-b0.1 rec         194 B: DIR@1% 0.3677 | rank-1 0.7735 | Δt -0.0282 | FPIR@t_ref 0.0042 | errRel 0.777
   (829 s)
--> /Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/resultados/e3b_placa_digiface.csv / .md
+-> <repo>/resultados/e3b_placa_digiface.csv / .md

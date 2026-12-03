@@ -11,4 +11,4 @@
 11000/13233 fotos (62 s)
 12000/13233 fotos (67 s)
 13000/13233 fotos (73 s)
-ok: 13233 embeddings, 0 fotos sem rosto, 75 s -> /Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/dados/embeddings/insightface_mbf.npz
+ok: 13233 embeddings, 0 fotos sem rosto, 75 s -> <repo>/dados/embeddings/insightface_mbf.npz

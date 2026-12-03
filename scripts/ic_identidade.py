@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""IC 95% por bootstrap de identidades e IC da diferença pareada (comitê, rodada 3), no E2 (embeddings da placa,
+"""IC 95% por bootstrap de identidades e IC da diferença pareada (revisão interna), no E2 (embeddings da placa,
 galeria LFW de 1.665).
 
 O ic_bootstrap.py reamostra fotos; aqui as sondas genuínas são reamostradas por **identidade** (bootstrap em

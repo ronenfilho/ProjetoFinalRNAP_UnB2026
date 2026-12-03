@@ -130,4 +130,4 @@
 29538/30000 fotos (7633 s)
 29738/30000 fotos (7694 s)
 29938/30000 fotos (7754 s)
-ok: 22622 embeddings, 7378 fotos sem rosto, saída da rede {'saida_dtype': 3, 'saida_expoente': -5} -> /Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/dados/embeddings/placa_digiface.npz
+ok: 22622 embeddings, 7378 fotos sem rosto, saída da rede {'saida_dtype': 3, 'saida_expoente': -5} -> <repo>/dados/embeddings/placa_digiface.npz

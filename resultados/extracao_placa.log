@@ -57,4 +57,4 @@
 12679/13233 fotos (3776 s)
 12879/13233 fotos (3847 s)
 13079/13233 fotos (3918 s)
-ok: 13108 embeddings, 124 fotos sem rosto, saída da rede {'saida_dtype': 3, 'saida_expoente': -5} -> /Users/ronen/Workspace/ProjetoFinalRNAP_UnB2026/dados/embeddings/placa_mbf.npz
+ok: 13108 embeddings, 124 fotos sem rosto, saída da rede {'saida_dtype': 3, 'saida_expoente': -5} -> <repo>/dados/embeddings/placa_mbf.npz
