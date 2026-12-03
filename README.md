@@ -47,7 +47,7 @@ conferidos a partir das tabelas e logs em `resultados/`. Commits do firmware cit
 | — | Intervalos de confiança de 95% (bootstrap por foto) | `scripts/ic_bootstrap.py` | `resultados/ic_bootstrap.md` |
 | — | IC 95% por identidade, diferença pareada e FPIR fora da calibração | `scripts/ic_identidade.py` | `resultados/ic_identidade.md` |
 | — | Figuras (inclui a do deslocamento do limiar, `fig_e3_delta_t`) | `scripts/figuras_e2.py`, `scripts/figuras_e3_e4_e5.py` | `resultados/figuras/` |
-| — | Parâmetros do TurboQuant para o firmware (sinais da Hadamard e centróides) | `scripts/gerar_parametros_firmware.py` | cabeçalho C |
+| — | Parâmetros do TurboQuant para o firmware (sinais da Hadamard e centroides) | `scripts/gerar_parametros_firmware.py` | cabeçalho C |
 
 ## Reprodução
 
@@ -56,6 +56,7 @@ uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.txt   # versões usadas nos experimentos (Python 3.12)
 .venv/bin/python scripts/extrair_embeddings_insightface.py        # backbone de referência (sem placa)
 .venv/bin/python scripts/extrair_embeddings_placa.py               # placa na USB, firmware do porteiro
+.venv/bin/python scripts/extrair_embeddings_placa.py --pasta dados/digiface --saida placa_digiface --amostra 30000 --margem 224
 .venv/bin/python scripts/e2_turboquant.py --emb placa_mbf
 .venv/bin/python scripts/e3_csr.py --emb placa_mbf --folds 5 --passos 5000 --ks 16,32,64 --extra placa_digiface
 .venv/bin/python scripts/e4_escala_filtro.py
